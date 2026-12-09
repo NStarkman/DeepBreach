@@ -1,0 +1,3811 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gym/gym.gd" id="1_0tc4l"]
+[ext_resource type="Script" path="res://src/entities/brittle_block/brittle_block.gd" id="2_5kulo"]
+[ext_resource type="Script" path="res://src/components/hurtbox.gd" id="3_qrgn5"]
+[ext_resource type="PackedScene" path="res://src/entities/test_dummy/test_dummy.tscn" id="4_j4tiq"]
+[ext_resource type="Script" path="res://src/components/hitbox.gd" id="5_6uo41"]
+[ext_resource type="PackedScene" path="res://src/player/player.tscn" id="6_epktm"]
+[ext_resource type="Script" path="res://src/camera/game_camera.gd" id="7_2newb"]
+[ext_resource type="Script" path="res://src/gym/debug_hud.gd" id="8_jf7oq"]
+[ext_resource type="Theme" path="res://resources/themes/debug_hud_theme.tres" id="9_hqtfd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pf40h"]
+size = Vector2(32, 928)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0jmq"]
+size = Vector2(32, 928)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g0d70"]
+size = Vector2(4864, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ki6v0"]
+size = Vector2(800, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x352f"]
+size = Vector2(128, 176)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4wqo"]
+size = Vector2(2112, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4hkca"]
+size = Vector2(448, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eq65b"]
+size = Vector2(64, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpxl0"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mrlff"]
+size = Vector2(64, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jr0my"]
+size = Vector2(544, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ub5wl"]
+size = Vector2(192, 224)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4ll21"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lvbso"]
+size = Vector2(384, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmuy6"]
+size = Vector2(48, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tga0m"]
+size = Vector2(48, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hj37c"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fi3r0"]
+size = Vector2(48, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5c24"]
+size = Vector2(48, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ob8xl"]
+size = Vector2(128, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jcohw"]
+size = Vector2(256, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dboni"]
+size = Vector2(80, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8olq"]
+size = Vector2(128, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kdvf1"]
+size = Vector2(128, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iimhp"]
+size = Vector2(128, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkfue"]
+size = Vector2(128, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i7b2f"]
+size = Vector2(160, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v2mj5"]
+size = Vector2(32, 384)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvl8c"]
+size = Vector2(32, 384)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cmyy6"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8u00j"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8305"]
+size = Vector2(64, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_114iu"]
+size = Vector2(64, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fy5o4"]
+size = Vector2(64, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2uyo8"]
+size = Vector2(48, 256)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_av1i3"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kspux"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70e10"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ofp8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfym3"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fg83v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k788w"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ntfxy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ki2ie"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_muhky"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jepgp"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ow5r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jg88"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kekcw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q783y"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x1bop"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4xrhl"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xfkmh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8d204"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6jx30"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hgvid"]
+size = Vector2(254, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b8s7e"]
+size = Vector2(46, 6)
+
+[sub_resource type="Gradient" id="Gradient_g6raq"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qoogg"]
+gradient = SubResource("Gradient_g6raq")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="MovementGym" type="Node2D" unique_id=966299504 node_paths=PackedStringArray("player", "spawn_point")]
+script = ExtResource("1_0tc4l")
+player = NodePath("Player")
+spawn_point = NodePath("SpawnPoint")
+
+[node name="Darkness" type="CanvasModulate" parent="." unique_id=1844393490]
+color = Color(0.24, 0.26, 0.33, 1)
+
+[node name="Background" type="Node2D" parent="." unique_id=570737206]
+z_index = -100
+
+[node name="Backdrop_1" type="ColorRect" parent="Background" unique_id=1647791299]
+offset_left = -96.0
+offset_top = -672.0
+offset_right = 4768.0
+offset_bottom = 256.0
+mouse_filter = 2
+color = Color(0.13, 0.15, 0.19, 1)
+
+[node name="Girder_2" type="ColorRect" parent="Background" unique_id=345943852]
+offset_left = -32.0
+offset_top = -640.0
+offset_right = -22.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_3" type="ColorRect" parent="Background" unique_id=804979654]
+offset_left = -72.0
+offset_top = -224.0
+offset_right = 18.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_4" type="ColorRect" parent="Background" unique_id=474634611]
+offset_left = -72.0
+offset_top = -448.0
+offset_right = 18.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_5" type="ColorRect" parent="Background" unique_id=1243239334]
+offset_left = 320.0
+offset_top = -640.0
+offset_right = 330.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_6" type="ColorRect" parent="Background" unique_id=920752585]
+offset_left = 280.0
+offset_top = -224.0
+offset_right = 370.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_7" type="ColorRect" parent="Background" unique_id=92516951]
+offset_left = 280.0
+offset_top = -448.0
+offset_right = 370.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_8" type="ColorRect" parent="Background" unique_id=1679298563]
+offset_left = 672.0
+offset_top = -640.0
+offset_right = 682.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_9" type="ColorRect" parent="Background" unique_id=1420929087]
+offset_left = 632.0
+offset_top = -224.0
+offset_right = 722.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_10" type="ColorRect" parent="Background" unique_id=1318616483]
+offset_left = 632.0
+offset_top = -448.0
+offset_right = 722.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_11" type="ColorRect" parent="Background" unique_id=1067551517]
+offset_left = 1024.0
+offset_top = -640.0
+offset_right = 1034.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_12" type="ColorRect" parent="Background" unique_id=2034773076]
+offset_left = 984.0
+offset_top = -224.0
+offset_right = 1074.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_13" type="ColorRect" parent="Background" unique_id=1869851062]
+offset_left = 984.0
+offset_top = -448.0
+offset_right = 1074.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_14" type="ColorRect" parent="Background" unique_id=2016708058]
+offset_left = 1376.0
+offset_top = -640.0
+offset_right = 1386.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_15" type="ColorRect" parent="Background" unique_id=2141210271]
+offset_left = 1336.0
+offset_top = -224.0
+offset_right = 1426.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_16" type="ColorRect" parent="Background" unique_id=17588474]
+offset_left = 1336.0
+offset_top = -448.0
+offset_right = 1426.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_17" type="ColorRect" parent="Background" unique_id=2005897158]
+offset_left = 1728.0
+offset_top = -640.0
+offset_right = 1738.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_18" type="ColorRect" parent="Background" unique_id=2048406954]
+offset_left = 1688.0
+offset_top = -224.0
+offset_right = 1778.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_19" type="ColorRect" parent="Background" unique_id=1449538306]
+offset_left = 1688.0
+offset_top = -448.0
+offset_right = 1778.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_20" type="ColorRect" parent="Background" unique_id=1587635454]
+offset_left = 2080.0
+offset_top = -640.0
+offset_right = 2090.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_21" type="ColorRect" parent="Background" unique_id=576242914]
+offset_left = 2040.0
+offset_top = -224.0
+offset_right = 2130.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_22" type="ColorRect" parent="Background" unique_id=1823133050]
+offset_left = 2040.0
+offset_top = -448.0
+offset_right = 2130.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_23" type="ColorRect" parent="Background" unique_id=176565663]
+offset_left = 2432.0
+offset_top = -640.0
+offset_right = 2442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_24" type="ColorRect" parent="Background" unique_id=631273129]
+offset_left = 2392.0
+offset_top = -224.0
+offset_right = 2482.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_25" type="ColorRect" parent="Background" unique_id=774018162]
+offset_left = 2392.0
+offset_top = -448.0
+offset_right = 2482.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_26" type="ColorRect" parent="Background" unique_id=776165053]
+offset_left = 2784.0
+offset_top = -640.0
+offset_right = 2794.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_27" type="ColorRect" parent="Background" unique_id=256930872]
+offset_left = 2744.0
+offset_top = -224.0
+offset_right = 2834.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_28" type="ColorRect" parent="Background" unique_id=867603797]
+offset_left = 2744.0
+offset_top = -448.0
+offset_right = 2834.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_29" type="ColorRect" parent="Background" unique_id=1312635469]
+offset_left = 3136.0
+offset_top = -640.0
+offset_right = 3146.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_30" type="ColorRect" parent="Background" unique_id=1491144682]
+offset_left = 3096.0
+offset_top = -224.0
+offset_right = 3186.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_31" type="ColorRect" parent="Background" unique_id=292792491]
+offset_left = 3096.0
+offset_top = -448.0
+offset_right = 3186.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_32" type="ColorRect" parent="Background" unique_id=1218582359]
+offset_left = 3488.0
+offset_top = -640.0
+offset_right = 3498.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_33" type="ColorRect" parent="Background" unique_id=1593181144]
+offset_left = 3448.0
+offset_top = -224.0
+offset_right = 3538.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_34" type="ColorRect" parent="Background" unique_id=1630284717]
+offset_left = 3448.0
+offset_top = -448.0
+offset_right = 3538.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_35" type="ColorRect" parent="Background" unique_id=518635886]
+offset_left = 3840.0
+offset_top = -640.0
+offset_right = 3850.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_36" type="ColorRect" parent="Background" unique_id=387687541]
+offset_left = 3800.0
+offset_top = -224.0
+offset_right = 3890.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_37" type="ColorRect" parent="Background" unique_id=1272071337]
+offset_left = 3800.0
+offset_top = -448.0
+offset_right = 3890.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_38" type="ColorRect" parent="Background" unique_id=539182708]
+offset_left = 4192.0
+offset_top = -640.0
+offset_right = 4202.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_39" type="ColorRect" parent="Background" unique_id=1198699295]
+offset_left = 4152.0
+offset_top = -224.0
+offset_right = 4242.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_40" type="ColorRect" parent="Background" unique_id=1659859169]
+offset_left = 4152.0
+offset_top = -448.0
+offset_right = 4242.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Girder_41" type="ColorRect" parent="Background" unique_id=1823073987]
+offset_left = 4544.0
+offset_top = -640.0
+offset_right = 4554.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_42" type="ColorRect" parent="Background" unique_id=810049267]
+offset_left = 4504.0
+offset_top = -224.0
+offset_right = 4594.0
+offset_bottom = -218.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Beam_43" type="ColorRect" parent="Background" unique_id=1179652447]
+offset_left = 4504.0
+offset_top = -448.0
+offset_right = 4594.0
+offset_bottom = -442.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Geometry" type="Node2D" parent="." unique_id=1058071292]
+
+[node name="WallLeft_44" type="StaticBody2D" parent="Geometry" unique_id=1283415562]
+position = Vector2(-96, -672)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/WallLeft_44" unique_id=932560299]
+position = Vector2(16, 464)
+shape = SubResource("RectangleShape2D_pf40h")
+
+[node name="Fill_45" type="ColorRect" parent="Geometry/WallLeft_44" unique_id=1900284896]
+offset_right = 32.0
+offset_bottom = 928.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_46" type="ColorRect" parent="Geometry/WallLeft_44" unique_id=498235506]
+offset_right = 32.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="WallRight_47" type="StaticBody2D" parent="Geometry" unique_id=67346975]
+position = Vector2(4736, -672)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/WallRight_47" unique_id=89347412]
+position = Vector2(16, 464)
+shape = SubResource("RectangleShape2D_y0jmq")
+
+[node name="Fill_48" type="ColorRect" parent="Geometry/WallRight_47" unique_id=981691139]
+offset_right = 32.0
+offset_bottom = 928.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_49" type="ColorRect" parent="Geometry/WallRight_47" unique_id=1124091526]
+offset_right = 32.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Ceiling_50" type="StaticBody2D" parent="Geometry" unique_id=1486851505]
+position = Vector2(-96, -704)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Ceiling_50" unique_id=204506298]
+position = Vector2(2432, 16)
+shape = SubResource("RectangleShape2D_g0d70")
+
+[node name="Fill_51" type="ColorRect" parent="Geometry/Ceiling_50" unique_id=819361282]
+offset_right = 4864.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_52" type="ColorRect" parent="Geometry/Ceiling_50" unique_id=460052600]
+offset_right = 4864.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Floor_A_53" type="StaticBody2D" parent="Geometry" unique_id=1251635262]
+position = Vector2(-64, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Floor_A_53" unique_id=348990839]
+position = Vector2(400, 112)
+shape = SubResource("RectangleShape2D_ki6v0")
+
+[node name="Fill_54" type="ColorRect" parent="Geometry/Floor_A_53" unique_id=774727307]
+offset_right = 800.0
+offset_bottom = 224.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_55" type="ColorRect" parent="Geometry/Floor_A_53" unique_id=282670593]
+offset_right = 800.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="GapPitFloor_56" type="StaticBody2D" parent="Geometry" unique_id=92646528]
+position = Vector2(736, 48)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/GapPitFloor_56" unique_id=1488618361]
+position = Vector2(64, 88)
+shape = SubResource("RectangleShape2D_x352f")
+
+[node name="Fill_57" type="ColorRect" parent="Geometry/GapPitFloor_56" unique_id=1907001265]
+offset_right = 128.0
+offset_bottom = 176.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_58" type="ColorRect" parent="Geometry/GapPitFloor_56" unique_id=559157979]
+offset_right = 128.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Floor_B_59" type="StaticBody2D" parent="Geometry" unique_id=1218961514]
+position = Vector2(864, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Floor_B_59" unique_id=1343763213]
+position = Vector2(1056, 112)
+shape = SubResource("RectangleShape2D_u4wqo")
+
+[node name="Fill_60" type="ColorRect" parent="Geometry/Floor_B_59" unique_id=26906359]
+offset_right = 2112.0
+offset_bottom = 224.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_61" type="ColorRect" parent="Geometry/Floor_B_59" unique_id=254221496]
+offset_right = 2112.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="PogoPitFloor_62" type="StaticBody2D" parent="Geometry" unique_id=2109547274]
+position = Vector2(2976, 160)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/PogoPitFloor_62" unique_id=1735402025]
+position = Vector2(224, 32)
+shape = SubResource("RectangleShape2D_4hkca")
+
+[node name="Fill_63" type="ColorRect" parent="Geometry/PogoPitFloor_62" unique_id=1292839767]
+offset_right = 448.0
+offset_bottom = 64.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_64" type="ColorRect" parent="Geometry/PogoPitFloor_62" unique_id=2029771382]
+offset_right = 448.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="PitStepA_65" type="StaticBody2D" parent="Geometry" unique_id=1923991158]
+position = Vector2(3424, 112)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/PitStepA_65" unique_id=1857117591]
+position = Vector2(32, 56)
+shape = SubResource("RectangleShape2D_eq65b")
+
+[node name="Fill_66" type="ColorRect" parent="Geometry/PitStepA_65" unique_id=17436900]
+offset_right = 64.0
+offset_bottom = 112.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_67" type="ColorRect" parent="Geometry/PitStepA_65" unique_id=533374037]
+offset_right = 64.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="PitStepB_68" type="StaticBody2D" parent="Geometry" unique_id=1996232740]
+position = Vector2(3488, 64)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/PitStepB_68" unique_id=464683024]
+position = Vector2(32, 80)
+shape = SubResource("RectangleShape2D_rpxl0")
+
+[node name="Fill_69" type="ColorRect" parent="Geometry/PitStepB_68" unique_id=857048610]
+offset_right = 64.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_70" type="ColorRect" parent="Geometry/PitStepB_68" unique_id=2022178644]
+offset_right = 64.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="PitStepC_71" type="StaticBody2D" parent="Geometry" unique_id=306320554]
+position = Vector2(3552, 32)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/PitStepC_71" unique_id=1045722541]
+position = Vector2(32, 96)
+shape = SubResource("RectangleShape2D_mrlff")
+
+[node name="Fill_72" type="ColorRect" parent="Geometry/PitStepC_71" unique_id=1854324146]
+offset_right = 64.0
+offset_bottom = 192.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_73" type="ColorRect" parent="Geometry/PitStepC_71" unique_id=932334693]
+offset_right = 64.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Floor_C_74" type="StaticBody2D" parent="Geometry" unique_id=70680602]
+position = Vector2(3616, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Floor_C_74" unique_id=55841247]
+position = Vector2(272, 112)
+shape = SubResource("RectangleShape2D_jr0my")
+
+[node name="Fill_75" type="ColorRect" parent="Geometry/Floor_C_74" unique_id=1774499050]
+offset_right = 544.0
+offset_bottom = 224.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_76" type="ColorRect" parent="Geometry/Floor_C_74" unique_id=497002633]
+offset_right = 544.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="GoopStrip_77" type="StaticBody2D" parent="Geometry" unique_id=1422108902]
+position = Vector2(4160, 0)
+collision_layer = 64
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/GoopStrip_77" unique_id=106014557]
+position = Vector2(96, 112)
+shape = SubResource("RectangleShape2D_ub5wl")
+
+[node name="Fill_78" type="ColorRect" parent="Geometry/GoopStrip_77" unique_id=1137548512]
+offset_right = 192.0
+offset_bottom = 224.0
+mouse_filter = 2
+color = Color(0.36, 0.12, 0.5, 1)
+
+[node name="Edge_79" type="ColorRect" parent="Geometry/GoopStrip_77" unique_id=310887669]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_right = 192.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.75, 0.35, 1, 1)
+
+[node name="Floor_D_80" type="StaticBody2D" parent="Geometry" unique_id=372119504]
+position = Vector2(4352, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Floor_D_80" unique_id=1778379413]
+position = Vector2(192, 112)
+shape = SubResource("RectangleShape2D_lvbso")
+
+[node name="Fill_81" type="ColorRect" parent="Geometry/Floor_D_80" unique_id=10246129]
+offset_right = 384.0
+offset_bottom = 224.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_82" type="ColorRect" parent="Geometry/Floor_D_80" unique_id=1423550889]
+offset_right = 384.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Overhang_97" type="StaticBody2D" parent="Geometry" unique_id=2061649946]
+position = Vector2(320, -96)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Overhang_97" unique_id=484801213]
+position = Vector2(24, 8)
+shape = SubResource("RectangleShape2D_fmuy6")
+
+[node name="Fill_98" type="ColorRect" parent="Geometry/Overhang_97" unique_id=1348526401]
+offset_right = 48.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_99" type="ColorRect" parent="Geometry/Overhang_97" unique_id=1144975366]
+offset_right = 48.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Overhang_100" type="StaticBody2D" parent="Geometry" unique_id=1485235994]
+position = Vector2(432, -96)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Overhang_100" unique_id=793247397]
+position = Vector2(24, 8)
+shape = SubResource("RectangleShape2D_tga0m")
+
+[node name="Fill_101" type="ColorRect" parent="Geometry/Overhang_100" unique_id=243613631]
+offset_right = 48.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_102" type="ColorRect" parent="Geometry/Overhang_100" unique_id=1089149135]
+offset_right = 48.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Overhang_103" type="StaticBody2D" parent="Geometry" unique_id=1425381289]
+position = Vector2(544, -96)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Overhang_103" unique_id=1377502763]
+position = Vector2(16, 8)
+shape = SubResource("RectangleShape2D_hj37c")
+
+[node name="Fill_104" type="ColorRect" parent="Geometry/Overhang_103" unique_id=1819412278]
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_105" type="ColorRect" parent="Geometry/Overhang_103" unique_id=1120783299]
+offset_right = 32.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Overhang_106" type="StaticBody2D" parent="Geometry" unique_id=354407850]
+position = Vector2(640, -96)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Overhang_106" unique_id=1026797595]
+position = Vector2(24, 8)
+shape = SubResource("RectangleShape2D_fi3r0")
+
+[node name="Fill_107" type="ColorRect" parent="Geometry/Overhang_106" unique_id=119924320]
+offset_right = 48.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_108" type="ColorRect" parent="Geometry/Overhang_106" unique_id=509548169]
+offset_right = 48.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Overhang_109" type="StaticBody2D" parent="Geometry" unique_id=539270403]
+position = Vector2(704, -96)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Overhang_109" unique_id=1572600569]
+position = Vector2(24, 8)
+shape = SubResource("RectangleShape2D_l5c24")
+
+[node name="Fill_110" type="ColorRect" parent="Geometry/Overhang_109" unique_id=1020236240]
+offset_right = 48.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_111" type="ColorRect" parent="Geometry/Overhang_109" unique_id=1888357071]
+offset_right = 48.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="TunnelShort_120" type="StaticBody2D" parent="Geometry" unique_id=41462284]
+position = Vector2(992, -64)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/TunnelShort_120" unique_id=982871128]
+position = Vector2(64, 24)
+shape = SubResource("RectangleShape2D_ob8xl")
+
+[node name="Fill_121" type="ColorRect" parent="Geometry/TunnelShort_120" unique_id=1956791676]
+offset_right = 128.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_122" type="ColorRect" parent="Geometry/TunnelShort_120" unique_id=322677708]
+offset_right = 128.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="TunnelLong_123" type="StaticBody2D" parent="Geometry" unique_id=96432212]
+position = Vector2(1184, -64)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/TunnelLong_123" unique_id=1158586563]
+position = Vector2(128, 24)
+shape = SubResource("RectangleShape2D_jcohw")
+
+[node name="Fill_124" type="ColorRect" parent="Geometry/TunnelLong_123" unique_id=244791229]
+offset_right = 256.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_125" type="ColorRect" parent="Geometry/TunnelLong_123" unique_id=1569872593]
+offset_right = 256.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="LowCeiling2Tile_126" type="StaticBody2D" parent="Geometry" unique_id=479214411]
+position = Vector2(1504, -80)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/LowCeiling2Tile_126" unique_id=393521794]
+position = Vector2(40, 24)
+shape = SubResource("RectangleShape2D_dboni")
+
+[node name="Fill_127" type="ColorRect" parent="Geometry/LowCeiling2Tile_126" unique_id=843576787]
+offset_right = 80.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_128" type="ColorRect" parent="Geometry/LowCeiling2Tile_126" unique_id=1844109318]
+offset_right = 80.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Catwalk_135" type="StaticBody2D" parent="Geometry" unique_id=1746225247]
+position = Vector2(1696, -48)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Catwalk_135" unique_id=1553056815]
+position = Vector2(64, 3)
+shape = SubResource("RectangleShape2D_r8olq")
+one_way_collision = true
+
+[node name="Grate_136" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=362186167]
+offset_right = 128.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.6, 0.36, 0.18, 1)
+
+[node name="Strut_137" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1313855572]
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 3.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_138" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=916107494]
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 7.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_139" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=969158720]
+offset_left = 10.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_140" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1936833352]
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 15.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_141" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1246600554]
+offset_left = 18.0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_142" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1655457733]
+offset_left = 22.0
+offset_top = 1.0
+offset_right = 23.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_143" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=701061049]
+offset_left = 26.0
+offset_top = 1.0
+offset_right = 27.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_144" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=765053645]
+offset_left = 30.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_145" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=151483750]
+offset_left = 34.0
+offset_top = 1.0
+offset_right = 35.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_146" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1289573669]
+offset_left = 38.0
+offset_top = 1.0
+offset_right = 39.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_147" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=325214952]
+offset_left = 42.0
+offset_top = 1.0
+offset_right = 43.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_148" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=148564265]
+offset_left = 46.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_149" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1079985196]
+offset_left = 50.0
+offset_top = 1.0
+offset_right = 51.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_150" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1944931753]
+offset_left = 54.0
+offset_top = 1.0
+offset_right = 55.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_151" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=275476573]
+offset_left = 58.0
+offset_top = 1.0
+offset_right = 59.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_152" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=114452547]
+offset_left = 62.0
+offset_top = 1.0
+offset_right = 63.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_153" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=957820776]
+offset_left = 66.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_154" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=350150258]
+offset_left = 70.0
+offset_top = 1.0
+offset_right = 71.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_155" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=644206570]
+offset_left = 74.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_156" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=924323845]
+offset_left = 78.0
+offset_top = 1.0
+offset_right = 79.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_157" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1134075829]
+offset_left = 82.0
+offset_top = 1.0
+offset_right = 83.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_158" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=549023284]
+offset_left = 86.0
+offset_top = 1.0
+offset_right = 87.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_159" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1706988858]
+offset_left = 90.0
+offset_top = 1.0
+offset_right = 91.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_160" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=944339880]
+offset_left = 94.0
+offset_top = 1.0
+offset_right = 95.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_161" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1474848859]
+offset_left = 98.0
+offset_top = 1.0
+offset_right = 99.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_162" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=625839932]
+offset_left = 102.0
+offset_top = 1.0
+offset_right = 103.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_163" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1559326565]
+offset_left = 106.0
+offset_top = 1.0
+offset_right = 107.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_164" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=959522193]
+offset_left = 110.0
+offset_top = 1.0
+offset_right = 111.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_165" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=225620808]
+offset_left = 114.0
+offset_top = 1.0
+offset_right = 115.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_166" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1445240220]
+offset_left = 118.0
+offset_top = 1.0
+offset_right = 119.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_167" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=300809041]
+offset_left = 122.0
+offset_top = 1.0
+offset_right = 123.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_168" type="ColorRect" parent="Geometry/Catwalk_135" unique_id=1224848637]
+offset_left = 126.0
+offset_top = 1.0
+offset_right = 127.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Catwalk_169" type="StaticBody2D" parent="Geometry" unique_id=1051902772]
+position = Vector2(1856, -96)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Catwalk_169" unique_id=1513248630]
+position = Vector2(64, 3)
+shape = SubResource("RectangleShape2D_kdvf1")
+one_way_collision = true
+
+[node name="Grate_170" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=540498605]
+offset_right = 128.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.6, 0.36, 0.18, 1)
+
+[node name="Strut_171" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1486278524]
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 3.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_172" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=989030036]
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 7.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_173" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1221520610]
+offset_left = 10.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_174" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1622522969]
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 15.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_175" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1490022549]
+offset_left = 18.0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_176" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1989359412]
+offset_left = 22.0
+offset_top = 1.0
+offset_right = 23.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_177" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=429626275]
+offset_left = 26.0
+offset_top = 1.0
+offset_right = 27.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_178" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1103857875]
+offset_left = 30.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_179" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1988327782]
+offset_left = 34.0
+offset_top = 1.0
+offset_right = 35.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_180" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1522454174]
+offset_left = 38.0
+offset_top = 1.0
+offset_right = 39.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_181" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1921508535]
+offset_left = 42.0
+offset_top = 1.0
+offset_right = 43.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_182" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1641298306]
+offset_left = 46.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_183" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1273167647]
+offset_left = 50.0
+offset_top = 1.0
+offset_right = 51.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_184" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=2027847153]
+offset_left = 54.0
+offset_top = 1.0
+offset_right = 55.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_185" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=782129557]
+offset_left = 58.0
+offset_top = 1.0
+offset_right = 59.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_186" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=59943832]
+offset_left = 62.0
+offset_top = 1.0
+offset_right = 63.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_187" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=544446143]
+offset_left = 66.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_188" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1506033747]
+offset_left = 70.0
+offset_top = 1.0
+offset_right = 71.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_189" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=10129284]
+offset_left = 74.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_190" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=577832091]
+offset_left = 78.0
+offset_top = 1.0
+offset_right = 79.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_191" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1848783949]
+offset_left = 82.0
+offset_top = 1.0
+offset_right = 83.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_192" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=649310091]
+offset_left = 86.0
+offset_top = 1.0
+offset_right = 87.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_193" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=284624380]
+offset_left = 90.0
+offset_top = 1.0
+offset_right = 91.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_194" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=664677860]
+offset_left = 94.0
+offset_top = 1.0
+offset_right = 95.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_195" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=941305701]
+offset_left = 98.0
+offset_top = 1.0
+offset_right = 99.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_196" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1631634507]
+offset_left = 102.0
+offset_top = 1.0
+offset_right = 103.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_197" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=847594751]
+offset_left = 106.0
+offset_top = 1.0
+offset_right = 107.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_198" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=311216327]
+offset_left = 110.0
+offset_top = 1.0
+offset_right = 111.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_199" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1243177617]
+offset_left = 114.0
+offset_top = 1.0
+offset_right = 115.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_200" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1194960449]
+offset_left = 118.0
+offset_top = 1.0
+offset_right = 119.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_201" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1834714359]
+offset_left = 122.0
+offset_top = 1.0
+offset_right = 123.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_202" type="ColorRect" parent="Geometry/Catwalk_169" unique_id=1634175013]
+offset_left = 126.0
+offset_top = 1.0
+offset_right = 127.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Catwalk_203" type="StaticBody2D" parent="Geometry" unique_id=999307975]
+position = Vector2(1696, -144)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Catwalk_203" unique_id=84643665]
+position = Vector2(64, 3)
+shape = SubResource("RectangleShape2D_iimhp")
+one_way_collision = true
+
+[node name="Grate_204" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=379968877]
+offset_right = 128.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.6, 0.36, 0.18, 1)
+
+[node name="Strut_205" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=279489870]
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 3.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_206" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=122814590]
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 7.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_207" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1374127226]
+offset_left = 10.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_208" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1006481075]
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 15.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_209" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=753978626]
+offset_left = 18.0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_210" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=221542380]
+offset_left = 22.0
+offset_top = 1.0
+offset_right = 23.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_211" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1387387032]
+offset_left = 26.0
+offset_top = 1.0
+offset_right = 27.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_212" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=404223065]
+offset_left = 30.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_213" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1602906991]
+offset_left = 34.0
+offset_top = 1.0
+offset_right = 35.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_214" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1176859777]
+offset_left = 38.0
+offset_top = 1.0
+offset_right = 39.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_215" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=972485488]
+offset_left = 42.0
+offset_top = 1.0
+offset_right = 43.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_216" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1688503515]
+offset_left = 46.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_217" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1621318933]
+offset_left = 50.0
+offset_top = 1.0
+offset_right = 51.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_218" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1762390601]
+offset_left = 54.0
+offset_top = 1.0
+offset_right = 55.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_219" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1993191030]
+offset_left = 58.0
+offset_top = 1.0
+offset_right = 59.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_220" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1231978878]
+offset_left = 62.0
+offset_top = 1.0
+offset_right = 63.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_221" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=410921717]
+offset_left = 66.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_222" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=501524638]
+offset_left = 70.0
+offset_top = 1.0
+offset_right = 71.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_223" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1733148399]
+offset_left = 74.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_224" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1021621974]
+offset_left = 78.0
+offset_top = 1.0
+offset_right = 79.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_225" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1670595376]
+offset_left = 82.0
+offset_top = 1.0
+offset_right = 83.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_226" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1724104100]
+offset_left = 86.0
+offset_top = 1.0
+offset_right = 87.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_227" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=263233862]
+offset_left = 90.0
+offset_top = 1.0
+offset_right = 91.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_228" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1460728208]
+offset_left = 94.0
+offset_top = 1.0
+offset_right = 95.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_229" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=565632567]
+offset_left = 98.0
+offset_top = 1.0
+offset_right = 99.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_230" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1506358837]
+offset_left = 102.0
+offset_top = 1.0
+offset_right = 103.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_231" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1040272644]
+offset_left = 106.0
+offset_top = 1.0
+offset_right = 107.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_232" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1876728188]
+offset_left = 110.0
+offset_top = 1.0
+offset_right = 111.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_233" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1389043531]
+offset_left = 114.0
+offset_top = 1.0
+offset_right = 115.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_234" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=292064451]
+offset_left = 118.0
+offset_top = 1.0
+offset_right = 119.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_235" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1533572007]
+offset_left = 122.0
+offset_top = 1.0
+offset_right = 123.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_236" type="ColorRect" parent="Geometry/Catwalk_203" unique_id=1663454640]
+offset_left = 126.0
+offset_top = 1.0
+offset_right = 127.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Catwalk_237" type="StaticBody2D" parent="Geometry" unique_id=854788203]
+position = Vector2(1856, -192)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Catwalk_237" unique_id=346875483]
+position = Vector2(64, 3)
+shape = SubResource("RectangleShape2D_vkfue")
+one_way_collision = true
+
+[node name="Grate_238" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=181799271]
+offset_right = 128.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.6, 0.36, 0.18, 1)
+
+[node name="Strut_239" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=171234446]
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 3.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_240" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=951703130]
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 7.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_241" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=2077438904]
+offset_left = 10.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_242" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=477679859]
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 15.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_243" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=546833807]
+offset_left = 18.0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_244" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1037294822]
+offset_left = 22.0
+offset_top = 1.0
+offset_right = 23.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_245" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1030578633]
+offset_left = 26.0
+offset_top = 1.0
+offset_right = 27.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_246" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1999808633]
+offset_left = 30.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_247" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1564227786]
+offset_left = 34.0
+offset_top = 1.0
+offset_right = 35.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_248" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=35615960]
+offset_left = 38.0
+offset_top = 1.0
+offset_right = 39.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_249" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=2056979738]
+offset_left = 42.0
+offset_top = 1.0
+offset_right = 43.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_250" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=896775101]
+offset_left = 46.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_251" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1891541874]
+offset_left = 50.0
+offset_top = 1.0
+offset_right = 51.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_252" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=692855926]
+offset_left = 54.0
+offset_top = 1.0
+offset_right = 55.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_253" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1005453242]
+offset_left = 58.0
+offset_top = 1.0
+offset_right = 59.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_254" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1620024019]
+offset_left = 62.0
+offset_top = 1.0
+offset_right = 63.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_255" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1726392591]
+offset_left = 66.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_256" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1322149753]
+offset_left = 70.0
+offset_top = 1.0
+offset_right = 71.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_257" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=182134949]
+offset_left = 74.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_258" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=36822005]
+offset_left = 78.0
+offset_top = 1.0
+offset_right = 79.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_259" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=317520065]
+offset_left = 82.0
+offset_top = 1.0
+offset_right = 83.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_260" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=2134836137]
+offset_left = 86.0
+offset_top = 1.0
+offset_right = 87.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_261" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1354452915]
+offset_left = 90.0
+offset_top = 1.0
+offset_right = 91.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_262" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1844342014]
+offset_left = 94.0
+offset_top = 1.0
+offset_right = 95.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_263" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=250628648]
+offset_left = 98.0
+offset_top = 1.0
+offset_right = 99.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_264" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1600669206]
+offset_left = 102.0
+offset_top = 1.0
+offset_right = 103.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_265" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1970833468]
+offset_left = 106.0
+offset_top = 1.0
+offset_right = 107.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_266" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=110981704]
+offset_left = 110.0
+offset_top = 1.0
+offset_right = 111.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_267" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1195361406]
+offset_left = 114.0
+offset_top = 1.0
+offset_right = 115.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_268" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=87120008]
+offset_left = 118.0
+offset_top = 1.0
+offset_right = 119.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_269" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=715929012]
+offset_left = 122.0
+offset_top = 1.0
+offset_right = 123.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_270" type="ColorRect" parent="Geometry/Catwalk_237" unique_id=1300146481]
+offset_left = 126.0
+offset_top = 1.0
+offset_right = 127.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Catwalk_271" type="StaticBody2D" parent="Geometry" unique_id=214446846]
+position = Vector2(1744, -240)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Catwalk_271" unique_id=298262336]
+position = Vector2(80, 3)
+shape = SubResource("RectangleShape2D_i7b2f")
+one_way_collision = true
+
+[node name="Grate_272" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1056939359]
+offset_right = 160.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.6, 0.36, 0.18, 1)
+
+[node name="Strut_273" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1775851391]
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 3.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_274" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=2091613726]
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 7.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_275" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=292632946]
+offset_left = 10.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_276" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=58040838]
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 15.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_277" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=193492926]
+offset_left = 18.0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_278" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1323845605]
+offset_left = 22.0
+offset_top = 1.0
+offset_right = 23.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_279" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1264658728]
+offset_left = 26.0
+offset_top = 1.0
+offset_right = 27.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_280" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1022004268]
+offset_left = 30.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_281" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1399193011]
+offset_left = 34.0
+offset_top = 1.0
+offset_right = 35.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_282" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1509073599]
+offset_left = 38.0
+offset_top = 1.0
+offset_right = 39.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_283" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1181092722]
+offset_left = 42.0
+offset_top = 1.0
+offset_right = 43.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_284" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=999415351]
+offset_left = 46.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_285" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1709378664]
+offset_left = 50.0
+offset_top = 1.0
+offset_right = 51.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_286" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=87099220]
+offset_left = 54.0
+offset_top = 1.0
+offset_right = 55.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_287" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=2038777211]
+offset_left = 58.0
+offset_top = 1.0
+offset_right = 59.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_288" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1888638439]
+offset_left = 62.0
+offset_top = 1.0
+offset_right = 63.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_289" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1347831677]
+offset_left = 66.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_290" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1664734295]
+offset_left = 70.0
+offset_top = 1.0
+offset_right = 71.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_291" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1486846767]
+offset_left = 74.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_292" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1078515723]
+offset_left = 78.0
+offset_top = 1.0
+offset_right = 79.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_293" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=807515391]
+offset_left = 82.0
+offset_top = 1.0
+offset_right = 83.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_294" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=534578042]
+offset_left = 86.0
+offset_top = 1.0
+offset_right = 87.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_295" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1160055478]
+offset_left = 90.0
+offset_top = 1.0
+offset_right = 91.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_296" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=547191328]
+offset_left = 94.0
+offset_top = 1.0
+offset_right = 95.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_297" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1813820422]
+offset_left = 98.0
+offset_top = 1.0
+offset_right = 99.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_298" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=973234165]
+offset_left = 102.0
+offset_top = 1.0
+offset_right = 103.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_299" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1941067507]
+offset_left = 106.0
+offset_top = 1.0
+offset_right = 107.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_300" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=822421977]
+offset_left = 110.0
+offset_top = 1.0
+offset_right = 111.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_301" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=655526489]
+offset_left = 114.0
+offset_top = 1.0
+offset_right = 115.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_302" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1068592390]
+offset_left = 118.0
+offset_top = 1.0
+offset_right = 119.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_303" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=523399578]
+offset_left = 122.0
+offset_top = 1.0
+offset_right = 123.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_304" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1391279554]
+offset_left = 126.0
+offset_top = 1.0
+offset_right = 127.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_305" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=751208631]
+offset_left = 130.0
+offset_top = 1.0
+offset_right = 131.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_306" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=820115222]
+offset_left = 134.0
+offset_top = 1.0
+offset_right = 135.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_307" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1202467942]
+offset_left = 138.0
+offset_top = 1.0
+offset_right = 139.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_308" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1331822831]
+offset_left = 142.0
+offset_top = 1.0
+offset_right = 143.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_309" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=1553042161]
+offset_left = 146.0
+offset_top = 1.0
+offset_right = 147.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_310" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=191316935]
+offset_left = 150.0
+offset_top = 1.0
+offset_right = 151.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_311" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=2020322837]
+offset_left = 154.0
+offset_top = 1.0
+offset_right = 155.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Strut_312" type="ColorRect" parent="Geometry/Catwalk_271" unique_id=950360359]
+offset_left = 158.0
+offset_top = 1.0
+offset_right = 159.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="ShaftWallLeft_318" type="StaticBody2D" parent="Geometry" unique_id=813897092]
+position = Vector2(2112, -432)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/ShaftWallLeft_318" unique_id=86429864]
+position = Vector2(16, 192)
+shape = SubResource("RectangleShape2D_v2mj5")
+
+[node name="Fill_319" type="ColorRect" parent="Geometry/ShaftWallLeft_318" unique_id=1392716502]
+offset_right = 32.0
+offset_bottom = 384.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_320" type="ColorRect" parent="Geometry/ShaftWallLeft_318" unique_id=884201891]
+offset_right = 32.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="ShaftWallRight_321" type="StaticBody2D" parent="Geometry" unique_id=897583516]
+position = Vector2(2240, -432)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/ShaftWallRight_321" unique_id=445975718]
+position = Vector2(16, 192)
+shape = SubResource("RectangleShape2D_qvl8c")
+
+[node name="Fill_322" type="ColorRect" parent="Geometry/ShaftWallRight_321" unique_id=386918794]
+offset_right = 32.0
+offset_bottom = 384.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_323" type="ColorRect" parent="Geometry/ShaftWallRight_321" unique_id=1428763472]
+offset_right = 32.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="ShaftExit_324" type="StaticBody2D" parent="Geometry" unique_id=1931285333]
+position = Vector2(2272, -432)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/ShaftExit_324" unique_id=365449938]
+position = Vector2(64, 8)
+shape = SubResource("RectangleShape2D_cmyy6")
+
+[node name="Fill_325" type="ColorRect" parent="Geometry/ShaftExit_324" unique_id=547950647]
+offset_right = 128.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_326" type="ColorRect" parent="Geometry/ShaftExit_324" unique_id=877155208]
+offset_right = 128.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Step2_334" type="StaticBody2D" parent="Geometry" unique_id=1177238199]
+position = Vector2(2432, -32)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Step2_334" unique_id=1819484193]
+position = Vector2(32, 16)
+shape = SubResource("RectangleShape2D_8u00j")
+
+[node name="Fill_335" type="ColorRect" parent="Geometry/Step2_334" unique_id=534701174]
+offset_right = 64.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_336" type="ColorRect" parent="Geometry/Step2_334" unique_id=1567298508]
+offset_right = 64.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Step3_337" type="StaticBody2D" parent="Geometry" unique_id=1907083154]
+position = Vector2(2496, -80)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Step3_337" unique_id=932920378]
+position = Vector2(32, 40)
+shape = SubResource("RectangleShape2D_y8305")
+
+[node name="Fill_338" type="ColorRect" parent="Geometry/Step3_337" unique_id=1980177677]
+offset_right = 64.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_339" type="ColorRect" parent="Geometry/Step3_337" unique_id=780564639]
+offset_right = 64.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Step4a_340" type="StaticBody2D" parent="Geometry" unique_id=944111144]
+position = Vector2(2560, -144)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Step4a_340" unique_id=1953994929]
+position = Vector2(32, 72)
+shape = SubResource("RectangleShape2D_114iu")
+
+[node name="Fill_341" type="ColorRect" parent="Geometry/Step4a_340" unique_id=1218914093]
+offset_right = 64.0
+offset_bottom = 144.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_342" type="ColorRect" parent="Geometry/Step4a_340" unique_id=783592234]
+offset_right = 64.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Step4b_343" type="StaticBody2D" parent="Geometry" unique_id=1500635633]
+position = Vector2(2624, -208)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Step4b_343" unique_id=954718097]
+position = Vector2(32, 104)
+shape = SubResource("RectangleShape2D_fy5o4")
+
+[node name="Fill_344" type="ColorRect" parent="Geometry/Step4b_343" unique_id=234138745]
+offset_right = 64.0
+offset_bottom = 208.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_345" type="ColorRect" parent="Geometry/Step4b_343" unique_id=1856964970]
+offset_right = 64.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Step3b_346" type="StaticBody2D" parent="Geometry" unique_id=1496755226]
+position = Vector2(2688, -256)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Step3b_346" unique_id=999139205]
+position = Vector2(24, 128)
+shape = SubResource("RectangleShape2D_2uyo8")
+
+[node name="Fill_347" type="ColorRect" parent="Geometry/Step3b_346" unique_id=792941136]
+offset_right = 48.0
+offset_bottom = 256.0
+mouse_filter = 2
+color = Color(0.36, 0.38, 0.42, 1)
+
+[node name="Edge_348" type="ColorRect" parent="Geometry/Step3b_346" unique_id=895917278]
+offset_right = 48.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Crust_353" type="StaticBody2D" parent="Geometry" unique_id=986537095 node_paths=PackedStringArray("collision", "visual", "hurtbox")]
+position = Vector2(2976, 0)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_5kulo")
+collision = NodePath("Shape")
+visual = NodePath("Visual_354")
+hurtbox = NodePath("Hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Crust_353" unique_id=358280389]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_av1i3")
+
+[node name="Visual_354" type="ColorRect" parent="Geometry/Crust_353" unique_id=32613645]
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="Crack_355" type="ColorRect" parent="Geometry/Crust_353/Visual_354" unique_id=1236619956]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_356" type="ColorRect" parent="Geometry/Crust_353/Visual_354" unique_id=57524373]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 9.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_357" type="ColorRect" parent="Geometry/Crust_353/Visual_354" unique_id=1634896757]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 11.0
+offset_right = 10.4
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Hurtbox" type="Area2D" parent="Geometry/Crust_353" unique_id=1265872110]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_qrgn5")
+team = &"world"
+auto_apply_damage = false
+surface_kind = &"brittle"
+required_tags = Array[StringName]([&"brittle"])
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Crust_353/Hurtbox" unique_id=1841844133]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_kspux")
+
+[node name="Crust_358" type="StaticBody2D" parent="Geometry" unique_id=1994724438 node_paths=PackedStringArray("collision", "visual", "hurtbox")]
+position = Vector2(2992, 0)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_5kulo")
+collision = NodePath("Shape")
+visual = NodePath("Visual_359")
+hurtbox = NodePath("Hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Crust_358" unique_id=958722359]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_70e10")
+
+[node name="Visual_359" type="ColorRect" parent="Geometry/Crust_358" unique_id=509017550]
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="Crack_360" type="ColorRect" parent="Geometry/Crust_358/Visual_359" unique_id=1139251849]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_361" type="ColorRect" parent="Geometry/Crust_358/Visual_359" unique_id=1528398302]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 9.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_362" type="ColorRect" parent="Geometry/Crust_358/Visual_359" unique_id=1894728705]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 11.0
+offset_right = 10.4
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Hurtbox" type="Area2D" parent="Geometry/Crust_358" unique_id=104225685]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_qrgn5")
+team = &"world"
+auto_apply_damage = false
+surface_kind = &"brittle"
+required_tags = Array[StringName]([&"brittle"])
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Crust_358/Hurtbox" unique_id=564703136]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_5ofp8")
+
+[node name="Crust_363" type="StaticBody2D" parent="Geometry" unique_id=808026635 node_paths=PackedStringArray("collision", "visual", "hurtbox")]
+position = Vector2(3008, 0)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_5kulo")
+collision = NodePath("Shape")
+visual = NodePath("Visual_364")
+hurtbox = NodePath("Hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Crust_363" unique_id=128216113]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_kfym3")
+
+[node name="Visual_364" type="ColorRect" parent="Geometry/Crust_363" unique_id=2027868662]
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="Crack_365" type="ColorRect" parent="Geometry/Crust_363/Visual_364" unique_id=584514978]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_366" type="ColorRect" parent="Geometry/Crust_363/Visual_364" unique_id=1352885444]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 9.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_367" type="ColorRect" parent="Geometry/Crust_363/Visual_364" unique_id=534546336]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 11.0
+offset_right = 10.4
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Hurtbox" type="Area2D" parent="Geometry/Crust_363" unique_id=2083643358]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_qrgn5")
+team = &"world"
+auto_apply_damage = false
+surface_kind = &"brittle"
+required_tags = Array[StringName]([&"brittle"])
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Crust_363/Hurtbox" unique_id=1743495625]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_fg83v")
+
+[node name="Crust_368" type="StaticBody2D" parent="Geometry" unique_id=790190786 node_paths=PackedStringArray("collision", "visual", "hurtbox")]
+position = Vector2(3024, 0)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_5kulo")
+collision = NodePath("Shape")
+visual = NodePath("Visual_369")
+hurtbox = NodePath("Hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Crust_368" unique_id=1009884834]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_k788w")
+
+[node name="Visual_369" type="ColorRect" parent="Geometry/Crust_368" unique_id=1902180972]
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="Crack_370" type="ColorRect" parent="Geometry/Crust_368/Visual_369" unique_id=511680783]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_371" type="ColorRect" parent="Geometry/Crust_368/Visual_369" unique_id=1639519355]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 9.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_372" type="ColorRect" parent="Geometry/Crust_368/Visual_369" unique_id=908812521]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 11.0
+offset_right = 10.4
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Hurtbox" type="Area2D" parent="Geometry/Crust_368" unique_id=1856915550]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_qrgn5")
+team = &"world"
+auto_apply_damage = false
+surface_kind = &"brittle"
+required_tags = Array[StringName]([&"brittle"])
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/Crust_368/Hurtbox" unique_id=1766794445]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_ntfxy")
+
+[node name="BrittleWall_388" type="StaticBody2D" parent="Geometry" unique_id=2014055398 node_paths=PackedStringArray("collision", "visual", "hurtbox")]
+position = Vector2(3904, -16)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_5kulo")
+collision = NodePath("Shape")
+visual = NodePath("Visual_389")
+hurtbox = NodePath("Hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_388" unique_id=27867307]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_ki2ie")
+
+[node name="Visual_389" type="ColorRect" parent="Geometry/BrittleWall_388" unique_id=514036140]
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="Crack_390" type="ColorRect" parent="Geometry/BrittleWall_388/Visual_389" unique_id=1911884604]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_391" type="ColorRect" parent="Geometry/BrittleWall_388/Visual_389" unique_id=1416627377]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 9.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_392" type="ColorRect" parent="Geometry/BrittleWall_388/Visual_389" unique_id=166622986]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 11.0
+offset_right = 10.4
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Hurtbox" type="Area2D" parent="Geometry/BrittleWall_388" unique_id=536814587]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_qrgn5")
+team = &"world"
+auto_apply_damage = false
+surface_kind = &"brittle"
+required_tags = Array[StringName]([&"brittle"])
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_388/Hurtbox" unique_id=1178753779]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_muhky")
+
+[node name="BrittleWall_393" type="StaticBody2D" parent="Geometry" unique_id=2014982168 node_paths=PackedStringArray("collision", "visual", "hurtbox")]
+position = Vector2(3904, -32)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_5kulo")
+collision = NodePath("Shape")
+visual = NodePath("Visual_394")
+hurtbox = NodePath("Hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_393" unique_id=1240060345]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_jepgp")
+
+[node name="Visual_394" type="ColorRect" parent="Geometry/BrittleWall_393" unique_id=1689948690]
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="Crack_395" type="ColorRect" parent="Geometry/BrittleWall_393/Visual_394" unique_id=329394863]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_396" type="ColorRect" parent="Geometry/BrittleWall_393/Visual_394" unique_id=1726193654]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 9.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_397" type="ColorRect" parent="Geometry/BrittleWall_393/Visual_394" unique_id=1999917998]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 11.0
+offset_right = 10.4
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Hurtbox" type="Area2D" parent="Geometry/BrittleWall_393" unique_id=2021520140]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_qrgn5")
+team = &"world"
+auto_apply_damage = false
+surface_kind = &"brittle"
+required_tags = Array[StringName]([&"brittle"])
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_393/Hurtbox" unique_id=1833011353]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_7ow5r")
+
+[node name="BrittleWall_398" type="StaticBody2D" parent="Geometry" unique_id=1708769722 node_paths=PackedStringArray("collision", "visual", "hurtbox")]
+position = Vector2(3904, -48)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_5kulo")
+collision = NodePath("Shape")
+visual = NodePath("Visual_399")
+hurtbox = NodePath("Hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_398" unique_id=895077610]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_7jg88")
+
+[node name="Visual_399" type="ColorRect" parent="Geometry/BrittleWall_398" unique_id=1200109989]
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="Crack_400" type="ColorRect" parent="Geometry/BrittleWall_398/Visual_399" unique_id=408745178]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_401" type="ColorRect" parent="Geometry/BrittleWall_398/Visual_399" unique_id=2018374965]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 9.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_402" type="ColorRect" parent="Geometry/BrittleWall_398/Visual_399" unique_id=1383961933]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 11.0
+offset_right = 10.4
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Hurtbox" type="Area2D" parent="Geometry/BrittleWall_398" unique_id=866242397]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_qrgn5")
+team = &"world"
+auto_apply_damage = false
+surface_kind = &"brittle"
+required_tags = Array[StringName]([&"brittle"])
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_398/Hurtbox" unique_id=844134446]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_kekcw")
+
+[node name="BrittleWall_403" type="StaticBody2D" parent="Geometry" unique_id=2068384801 node_paths=PackedStringArray("collision", "visual", "hurtbox")]
+position = Vector2(3920, -16)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_5kulo")
+collision = NodePath("Shape")
+visual = NodePath("Visual_404")
+hurtbox = NodePath("Hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_403" unique_id=1786203884]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_q783y")
+
+[node name="Visual_404" type="ColorRect" parent="Geometry/BrittleWall_403" unique_id=1962082588]
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="Crack_405" type="ColorRect" parent="Geometry/BrittleWall_403/Visual_404" unique_id=1605591180]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_406" type="ColorRect" parent="Geometry/BrittleWall_403/Visual_404" unique_id=939017887]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 9.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_407" type="ColorRect" parent="Geometry/BrittleWall_403/Visual_404" unique_id=283250421]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 11.0
+offset_right = 10.4
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Hurtbox" type="Area2D" parent="Geometry/BrittleWall_403" unique_id=1053684784]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_qrgn5")
+team = &"world"
+auto_apply_damage = false
+surface_kind = &"brittle"
+required_tags = Array[StringName]([&"brittle"])
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_403/Hurtbox" unique_id=1956783015]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_x1bop")
+
+[node name="BrittleWall_408" type="StaticBody2D" parent="Geometry" unique_id=896974428 node_paths=PackedStringArray("collision", "visual", "hurtbox")]
+position = Vector2(3920, -32)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_5kulo")
+collision = NodePath("Shape")
+visual = NodePath("Visual_409")
+hurtbox = NodePath("Hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_408" unique_id=290272404]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_4xrhl")
+
+[node name="Visual_409" type="ColorRect" parent="Geometry/BrittleWall_408" unique_id=415993351]
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="Crack_410" type="ColorRect" parent="Geometry/BrittleWall_408/Visual_409" unique_id=1390112419]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_411" type="ColorRect" parent="Geometry/BrittleWall_408/Visual_409" unique_id=816177627]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 9.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_412" type="ColorRect" parent="Geometry/BrittleWall_408/Visual_409" unique_id=1625919713]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 11.0
+offset_right = 10.4
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Hurtbox" type="Area2D" parent="Geometry/BrittleWall_408" unique_id=241925285]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_qrgn5")
+team = &"world"
+auto_apply_damage = false
+surface_kind = &"brittle"
+required_tags = Array[StringName]([&"brittle"])
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_408/Hurtbox" unique_id=1745503588]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_xfkmh")
+
+[node name="BrittleWall_413" type="StaticBody2D" parent="Geometry" unique_id=1276438900 node_paths=PackedStringArray("collision", "visual", "hurtbox")]
+position = Vector2(3920, -48)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_5kulo")
+collision = NodePath("Shape")
+visual = NodePath("Visual_414")
+hurtbox = NodePath("Hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_413" unique_id=722527205]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_8d204")
+
+[node name="Visual_414" type="ColorRect" parent="Geometry/BrittleWall_413" unique_id=704553321]
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="Crack_415" type="ColorRect" parent="Geometry/BrittleWall_413/Visual_414" unique_id=1160075622]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_416" type="ColorRect" parent="Geometry/BrittleWall_413/Visual_414" unique_id=536352345]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 9.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Crack_417" type="ColorRect" parent="Geometry/BrittleWall_413/Visual_414" unique_id=1824295317]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 11.0
+offset_right = 10.4
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.2, 1)
+
+[node name="Hurtbox" type="Area2D" parent="Geometry/BrittleWall_413" unique_id=1429186687]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_qrgn5")
+team = &"world"
+auto_apply_damage = false
+surface_kind = &"brittle"
+required_tags = Array[StringName]([&"brittle"])
+
+[node name="Shape" type="CollisionShape2D" parent="Geometry/BrittleWall_413/Hurtbox" unique_id=18795873]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_6jx30")
+
+[node name="Entities" type="Node2D" parent="." unique_id=772116836]
+
+[node name="TowerDummy_313" parent="Entities" unique_id=1399006489 instance=ExtResource("4_j4tiq")]
+position = Vector2(1768, 0)
+
+[node name="PogoTarget_373" parent="Entities" unique_id=933166859 instance=ExtResource("4_j4tiq")]
+position = Vector2(3064, -16)
+suspended = true
+invincible = true
+
+[node name="PogoTarget_374" parent="Entities" unique_id=414192605 instance=ExtResource("4_j4tiq")]
+position = Vector2(3160, -48)
+suspended = true
+invincible = true
+
+[node name="PogoTarget_375" parent="Entities" unique_id=2134009963 instance=ExtResource("4_j4tiq")]
+position = Vector2(3256, -32)
+suspended = true
+invincible = true
+
+[node name="PogoTarget_376" parent="Entities" unique_id=1916696052 instance=ExtResource("4_j4tiq")]
+position = Vector2(3352, -64)
+suspended = true
+invincible = true
+
+[node name="PitSpikes_377" type="Area2D" parent="Entities" unique_id=633451065]
+position = Vector2(3072, 160)
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("5_6uo41")
+team = &"hazard"
+active_on_start = true
+rehit_interval = 0.6
+
+[node name="Shape" type="CollisionShape2D" parent="Entities/PitSpikes_377" unique_id=52125886]
+position = Vector2(128, -3)
+shape = SubResource("RectangleShape2D_hgvid")
+
+[node name="Spikes" type="Polygon2D" parent="Entities/PitSpikes_377" unique_id=230576770]
+material = SubResource("CanvasItemMaterial_4ll21")
+color = Color(0.85, 0.18, 0.14, 1)
+polygon = PackedVector2Array(0, 0, 2, -7, 4, 0, 6, -7, 8, 0, 10, -7, 12, 0, 14, -7, 16, 0, 18, -7, 20, 0, 22, -7, 24, 0, 26, -7, 28, 0, 30, -7, 32, 0, 34, -7, 36, 0, 38, -7, 40, 0, 42, -7, 44, 0, 46, -7, 48, 0, 50, -7, 52, 0, 54, -7, 56, 0, 58, -7, 60, 0, 62, -7, 64, 0, 66, -7, 68, 0, 70, -7, 72, 0, 74, -7, 76, 0, 78, -7, 80, 0, 82, -7, 84, 0, 86, -7, 88, 0, 90, -7, 92, 0, 94, -7, 96, 0, 98, -7, 100, 0, 102, -7, 104, 0, 106, -7, 108, 0, 110, -7, 112, 0, 114, -7, 116, 0, 118, -7, 120, 0, 122, -7, 124, 0, 126, -7, 128, 0, 130, -7, 132, 0, 134, -7, 136, 0, 138, -7, 140, 0, 142, -7, 144, 0, 146, -7, 148, 0, 150, -7, 152, 0, 154, -7, 156, 0, 158, -7, 160, 0, 162, -7, 164, 0, 166, -7, 168, 0, 170, -7, 172, 0, 174, -7, 176, 0, 178, -7, 180, 0, 182, -7, 184, 0, 186, -7, 188, 0, 190, -7, 192, 0, 194, -7, 196, 0, 198, -7, 200, 0, 202, -7, 204, 0, 206, -7, 208, 0, 210, -7, 212, 0, 214, -7, 216, 0, 218, -7, 220, 0, 222, -7, 224, 0, 226, -7, 228, 0, 230, -7, 232, 0, 234, -7, 236, 0, 238, -7, 240, 0, 242, -7, 244, 0, 246, -7, 248, 0, 250, -7, 252, 0, 254, -7, 256, 0)
+
+[node name="PitDummy_378" parent="Entities" unique_id=332941063 instance=ExtResource("4_j4tiq")]
+position = Vector2(3032, 160)
+
+[node name="PitDummy_379" parent="Entities" unique_id=320602502 instance=ExtResource("4_j4tiq")]
+position = Vector2(3384, 160)
+
+[node name="ArmoredDummy_386" parent="Entities" unique_id=2147402564 instance=ExtResource("4_j4tiq")]
+position = Vector2(3720, 0)
+armored = true
+
+[node name="Dummy_387" parent="Entities" unique_id=2087215071 instance=ExtResource("4_j4tiq")]
+position = Vector2(3816, 0)
+
+[node name="GoopNode_420" parent="Entities" unique_id=1783657195 instance=ExtResource("4_j4tiq")]
+position = Vector2(4264, -64)
+suspended = true
+goop_node = true
+invincible = true
+
+[node name="Spikes_421" type="Area2D" parent="Entities" unique_id=1990898738]
+position = Vector2(4480, 0)
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("5_6uo41")
+team = &"hazard"
+active_on_start = true
+rehit_interval = 0.6
+
+[node name="Shape" type="CollisionShape2D" parent="Entities/Spikes_421" unique_id=1390206842]
+position = Vector2(24, -3)
+shape = SubResource("RectangleShape2D_b8s7e")
+
+[node name="Spikes" type="Polygon2D" parent="Entities/Spikes_421" unique_id=961382198]
+material = SubResource("CanvasItemMaterial_4ll21")
+color = Color(0.85, 0.18, 0.14, 1)
+polygon = PackedVector2Array(0, 0, 2, -7, 4, 0, 6, -7, 8, 0, 10, -7, 12, 0, 14, -7, 16, 0, 18, -7, 20, 0, 22, -7, 24, 0, 26, -7, 28, 0, 30, -7, 32, 0, 34, -7, 36, 0, 38, -7, 40, 0, 42, -7, 44, 0, 46, -7, 48, 0)
+
+[node name="EndDummy_423" parent="Entities" unique_id=1727430123 instance=ExtResource("4_j4tiq")]
+position = Vector2(4616, 0)
+
+[node name="Labels" type="Node2D" parent="." unique_id=1295958834]
+
+[node name="Label_83" type="Label" parent="Labels" unique_id=117501471]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 96.0
+offset_top = -144.0
+offset_right = 96.0
+offset_bottom = -144.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.95, 0.88, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "1  RUN / MOMENTUM / JUMP"
+
+[node name="Label_84" type="Label" parent="Labels" unique_id=48415540]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 96.0
+offset_top = -128.0
+offset_right = 96.0
+offset_bottom = -128.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "Slide-jump and watch vx turn amber (Soft Momentum)"
+
+[node name="Label_85" type="Label" parent="Labels" unique_id=39090760]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 8.0
+offset_top = -35.2
+offset_right = 8.0
+offset_bottom = -35.2
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "SPAWN"
+
+[node name="RulerStart_86" type="ColorRect" parent="Labels" unique_id=399164652]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 96.0
+offset_top = -6.0
+offset_right = 97.0
+mouse_filter = 2
+color = Color(0.95, 0.85, 0.35, 1)
+
+[node name="RulerTick_87" type="ColorRect" parent="Labels" unique_id=701328698]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 128.0
+offset_top = -6.0
+offset_right = 129.0
+mouse_filter = 2
+color = Color(0.95, 0.85, 0.35, 1)
+
+[node name="Label_88" type="Label" parent="Labels" unique_id=1251945908]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 125.6
+offset_top = -17.6
+offset_right = 125.6
+offset_bottom = -17.6
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.95, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "2"
+
+[node name="RulerTick_89" type="ColorRect" parent="Labels" unique_id=2022364752]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 160.0
+offset_top = -6.0
+offset_right = 161.0
+mouse_filter = 2
+color = Color(0.95, 0.85, 0.35, 1)
+
+[node name="Label_90" type="Label" parent="Labels" unique_id=677324786]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 157.6
+offset_top = -17.6
+offset_right = 157.6
+offset_bottom = -17.6
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.95, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "4"
+
+[node name="RulerTick_91" type="ColorRect" parent="Labels" unique_id=730847733]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 192.0
+offset_top = -6.0
+offset_right = 193.0
+mouse_filter = 2
+color = Color(0.95, 0.85, 0.35, 1)
+
+[node name="Label_92" type="Label" parent="Labels" unique_id=679220913]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 189.6
+offset_top = -17.6
+offset_right = 189.6
+offset_bottom = -17.6
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.95, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "6"
+
+[node name="RulerTick_93" type="ColorRect" parent="Labels" unique_id=1634220431]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 224.0
+offset_top = -6.0
+offset_right = 225.0
+mouse_filter = 2
+color = Color(0.95, 0.85, 0.35, 1)
+
+[node name="Label_94" type="Label" parent="Labels" unique_id=469593407]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 221.6
+offset_top = -17.6
+offset_right = 221.6
+offset_bottom = -17.6
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.95, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "8"
+
+[node name="RulerTick_95" type="ColorRect" parent="Labels" unique_id=734640969]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 256.0
+offset_top = -6.0
+offset_right = 257.0
+mouse_filter = 2
+color = Color(0.95, 0.85, 0.35, 1)
+
+[node name="Label_96" type="Label" parent="Labels" unique_id=702282734]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 253.6
+offset_top = -17.6
+offset_right = 253.6
+offset_bottom = -17.6
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.95, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "10"
+
+[node name="Label_112" type="Label" parent="Labels" unique_id=1131842564]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 416.0
+offset_top = -118.4
+offset_right = 416.0
+offset_bottom = -118.4
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "Clip a corner: it nudges you past"
+
+[node name="Label_113" type="Label" parent="Labels" unique_id=455847686]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 672.0
+offset_top = -48.0
+offset_right = 672.0
+offset_bottom = -48.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "8-TILE GAP: normal jump falls short, slide-jump clears"
+
+[node name="Label_118" type="Label" parent="Labels" unique_id=688359666]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 960.0
+offset_top = -144.0
+offset_right = 960.0
+offset_bottom = -144.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.95, 0.88, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "2  SLIDE TUNNELS"
+
+[node name="Label_119" type="Label" parent="Labels" unique_id=35331480]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 960.0
+offset_top = -128.0
+offset_right = 960.0
+offset_bottom = -128.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "1-tile gaps: slide in, stays crouched, momentum carries out"
+
+[node name="Label_133" type="Label" parent="Labels" unique_id=1302935873]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 1488.0
+offset_top = -176.0
+offset_right = 1488.0
+offset_bottom = -176.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.95, 0.88, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "3  ONE-WAY CATWALK TOWER"
+
+[node name="Label_134" type="Label" parent="Labels" unique_id=4072981]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 1488.0
+offset_top = -160.0
+offset_right = 1488.0
+offset_bottom = -160.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "Down+Jump drops through. Drill Dive passes through to the dummy."
+
+[node name="Label_316" type="Label" parent="Labels" unique_id=2061365989]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 1936.0
+offset_top = -176.0
+offset_right = 1936.0
+offset_bottom = -176.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.95, 0.88, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "4  WALL BITE SHAFT"
+
+[node name="Label_317" type="Label" parent="Labels" unique_id=1814204039]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 1936.0
+offset_top = -160.0
+offset_right = 1936.0
+offset_bottom = -160.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "Drill on a wall = Bite (boosted jump). Hold toward wall = Slide."
+
+[node name="Label_327" type="Label" parent="Labels" unique_id=477034822]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 2000.0
+offset_top = -96.0
+offset_right = 2000.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "Single wall: kick lock"
+
+[node name="Label_332" type="Label" parent="Labels" unique_id=1630767534]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 2336.0
+offset_top = -192.0
+offset_right = 2336.0
+offset_bottom = -192.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.95, 0.88, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "5  LEDGE MANTLE STEPS"
+
+[node name="Label_333" type="Label" parent="Labels" unique_id=827364166]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 2336.0
+offset_top = -176.0
+offset_right = 2336.0
+offset_bottom = -176.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "Steps of 2, 3, 4, 4, 3 tiles. Short of a 4-tile lip? Ledge Grab mantles you up."
+
+[node name="Label_351" type="Label" parent="Labels" unique_id=899917520]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 3008.0
+offset_top = -144.0
+offset_right = 3008.0
+offset_bottom = -144.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.95, 0.88, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "6  DRILL DIVE POGO PIT"
+
+[node name="Label_352" type="Label" parent="Labels" unique_id=233465527]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 2976.0
+offset_top = -128.0
+offset_right = 2976.0
+offset_bottom = -128.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "Air + Down + Drill. Chain bounces across; each bounce resets air dash."
+
+[node name="Label_384" type="Label" parent="Labels" unique_id=308323674]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 3648.0
+offset_top = -144.0
+offset_right = 3648.0
+offset_bottom = -144.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.95, 0.88, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "7  COMBAT & GOOP STRIP"
+
+[node name="Label_385" type="Label" parent="Labels" unique_id=387621091]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 3648.0
+offset_top = -128.0
+offset_right = 3648.0
+offset_bottom = -128.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "Armored dummy: pickaxe clinks, Drill Thrust shreds"
+
+[node name="Label_418" type="Label" parent="Labels" unique_id=420877634]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 3872.0
+offset_top = -80.0
+offset_right = 3872.0
+offset_bottom = -80.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "Brittle: thrust or dive"
+
+[node name="Label_419" type="Label" parent="Labels" unique_id=1831045578]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 4096.0
+offset_top = -96.0
+offset_right = 4096.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "GOOP: slows walking, dash ignores it, dive bounces higher"
+
+[node name="Label_422" type="Label" parent="Labels" unique_id=374582145]
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = 4464.0
+offset_top = -32.0
+offset_right = 4464.0
+offset_bottom = -32.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.7, 0.78, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+text = "Spikes: test Hurt"
+
+[node name="Lamps" type="Node2D" parent="." unique_id=485090190]
+
+[node name="Lamp_114" type="PointLight2D" parent="Lamps" unique_id=842138800]
+position = Vector2(192, -128)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_115" type="ColorRect" parent="Lamps/Lamp_114" unique_id=1538062621]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_116" type="PointLight2D" parent="Lamps" unique_id=1853939096]
+position = Vector2(608, -128)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_117" type="ColorRect" parent="Lamps/Lamp_116" unique_id=1916876932]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_129" type="PointLight2D" parent="Lamps" unique_id=1625234958]
+position = Vector2(1120, -128)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_130" type="ColorRect" parent="Lamps/Lamp_129" unique_id=1437265039]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_131" type="PointLight2D" parent="Lamps" unique_id=809621501]
+position = Vector2(1472, -128)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_132" type="ColorRect" parent="Lamps/Lamp_131" unique_id=712239616]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_314" type="PointLight2D" parent="Lamps" unique_id=1548473581]
+position = Vector2(1824, -256)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_315" type="ColorRect" parent="Lamps/Lamp_314" unique_id=1943377993]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_328" type="PointLight2D" parent="Lamps" unique_id=1518132833]
+position = Vector2(2192, -320)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_329" type="ColorRect" parent="Lamps/Lamp_328" unique_id=1886656041]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_330" type="PointLight2D" parent="Lamps" unique_id=1656926335]
+position = Vector2(2192, -96)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_331" type="ColorRect" parent="Lamps/Lamp_330" unique_id=663639028]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_349" type="PointLight2D" parent="Lamps" unique_id=318391965]
+position = Vector2(2592, -256)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_350" type="ColorRect" parent="Lamps/Lamp_349" unique_id=328890142]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_380" type="PointLight2D" parent="Lamps" unique_id=202596554]
+position = Vector2(3152, -112)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_381" type="ColorRect" parent="Lamps/Lamp_380" unique_id=1568864410]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_382" type="PointLight2D" parent="Lamps" unique_id=66719578]
+position = Vector2(3392, 64)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_383" type="ColorRect" parent="Lamps/Lamp_382" unique_id=35515136]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_424" type="PointLight2D" parent="Lamps" unique_id=2011253989]
+position = Vector2(3776, -112)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_425" type="ColorRect" parent="Lamps/Lamp_424" unique_id=1361179070]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_426" type="PointLight2D" parent="Lamps" unique_id=1998975100]
+position = Vector2(4256, -112)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_427" type="ColorRect" parent="Lamps/Lamp_426" unique_id=1673086494]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="Lamp_428" type="PointLight2D" parent="Lamps" unique_id=1208424168]
+position = Vector2(4576, -112)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.75
+texture = SubResource("GradientTexture2D_qoogg")
+texture_scale = 2.4
+
+[node name="Housing_429" type="ColorRect" parent="Lamps/Lamp_428" unique_id=315976253]
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ll21")
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.45, 1)
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1986464768]
+position = Vector2(32, -1)
+
+[node name="Player" parent="." unique_id=1577692541 instance=ExtResource("6_epktm")]
+position = Vector2(32, -1)
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=965098120 node_paths=PackedStringArray("target")]
+position = Vector2(32, -1)
+limit_left = -96
+limit_top = -672
+limit_right = 4768
+limit_bottom = 256
+script = ExtResource("7_2newb")
+target = NodePath("../Player")
+
+[node name="DebugHUD" type="CanvasLayer" parent="." unique_id=267545627 node_paths=PackedStringArray("player")]
+script = ExtResource("8_jf7oq")
+player = NodePath("../Player")
+hud_theme = ExtResource("9_hqtfd")

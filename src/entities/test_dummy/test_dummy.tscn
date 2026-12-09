@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/test_dummy/test_dummy.gd" id="1_dummy"]
+[ext_resource type="Script" path="res://src/components/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://src/components/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Shader" path="res://src/shaders/hit_flash.gdshader" id="4_flash"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(12, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurt"]
+size = Vector2(18, 28)
+
+[sub_resource type="ShaderMaterial" id="Mat_flash"]
+resource_local_to_scene = true
+shader = ExtResource("4_flash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
+light_mode = 1
+
+[node name="TestDummy" type="CharacterBody2D" node_paths=PackedStringArray("health", "hurtbox", "visual", "body_polygon", "armor_visual", "hp_fill", "armor_fill", "body_shape")]
+collision_layer = 8
+collision_mask = 195
+script = ExtResource("1_dummy")
+health = NodePath("HealthComponent")
+hurtbox = NodePath("Hurtbox")
+visual = NodePath("Visual")
+body_polygon = NodePath("Visual/Body")
+armor_visual = NodePath("Visual/Armor")
+hp_fill = NodePath("Bars/HpFill")
+armor_fill = NodePath("Bars/ArmorFill")
+body_shape = NodePath("BodyShape")
+
+[node name="BodyShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("Shape_body")
+
+[node name="Visual" type="Node2D" parent="."]
+material = SubResource("Mat_flash")
+
+[node name="Post" type="Polygon2D" parent="Visual"]
+use_parent_material = true
+color = Color(0.36, 0.28, 0.2, 1)
+polygon = PackedVector2Array(-6, 0, 6, 0, 3, -4, -3, -4)
+
+[node name="Body" type="Polygon2D" parent="Visual"]
+use_parent_material = true
+color = Color(0.78, 0.72, 0.56, 1)
+polygon = PackedVector2Array(-6, -4, 6, -4, 7, -19, 4, -22, -4, -22, -7, -19)
+
+[node name="Head" type="Polygon2D" parent="Visual"]
+use_parent_material = true
+color = Color(0.82, 0.76, 0.6, 1)
+polygon = PackedVector2Array(-2, -22, 2, -22, 4, -24, 4, -27, 2, -29, -2, -29, -4, -27, -4, -24)
+
+[node name="TargetRing" type="Polygon2D" parent="Visual"]
+use_parent_material = true
+color = Color(0.75, 0.18, 0.15, 1)
+polygon = PackedVector2Array(-2, -10, 2, -10, 4, -12, 4, -15, 2, -17, -2, -17, -4, -15, -4, -12)
+
+[node name="Armor" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="PlateFront" type="Polygon2D" parent="Visual/Armor"]
+use_parent_material = true
+color = Color(0.48, 0.52, 0.58, 1)
+polygon = PackedVector2Array(-8, -5, 8, -5, 9, -20, 5, -23, -5, -23, -9, -20)
+
+[node name="PlateRivets" type="Polygon2D" parent="Visual/Armor"]
+use_parent_material = true
+color = Color(0.3, 0.33, 0.38, 1)
+polygon = PackedVector2Array(-7, -12, 7, -12, 7, -14, -7, -14)
+
+[node name="Helm" type="Polygon2D" parent="Visual/Armor"]
+use_parent_material = true
+color = Color(0.48, 0.52, 0.58, 1)
+polygon = PackedVector2Array(-5, -23, 5, -23, 5, -28, 2, -30, -2, -30, -5, -28)
+
+[node name="Bars" type="Node2D" parent="."]
+position = Vector2(-8, -36)
+
+[node name="HpBack" type="ColorRect" parent="Bars"]
+material = SubResource("Mat_unshaded")
+offset_right = 16.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.1, 0.1, 0.12, 0.9)
+
+[node name="HpFill" type="ColorRect" parent="Bars"]
+material = SubResource("Mat_unshaded")
+offset_right = 16.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.9, 0.25, 0.2, 1)
+
+[node name="ArmorFill" type="ColorRect" parent="Bars"]
+visible = false
+material = SubResource("Mat_unshaded")
+offset_top = -3.0
+offset_right = 16.0
+offset_bottom = -1.0
+mouse_filter = 2
+color = Color(0.7, 0.78, 0.88, 1)
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health_component")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_hurtbox")
+team = &"enemy"
+health_component = NodePath("../HealthComponent")
+auto_apply_damage = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -14)
+shape = SubResource("Shape_hurt")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 6.0

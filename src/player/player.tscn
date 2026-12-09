@@ -1,0 +1,439 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/player/player.gd" id="1_player"]
+[ext_resource type="Resource" path="res://resources/stats/default_player_stats.tres" id="2_stats"]
+[ext_resource type="Resource" path="res://resources/stats/weapon_stats.tres" id="3_weapon"]
+[ext_resource type="Resource" path="res://resources/stats/default_ability_flags.tres" id="4_flags"]
+[ext_resource type="Script" path="res://src/player/states/state_machine.gd" id="5_sm"]
+[ext_resource type="Script" path="res://src/player/states/idle_state.gd" id="6_idle"]
+[ext_resource type="Script" path="res://src/player/states/run_state.gd" id="7_run"]
+[ext_resource type="Script" path="res://src/player/states/slide_state.gd" id="8_slide"]
+[ext_resource type="Script" path="res://src/player/states/jump_state.gd" id="9_jump"]
+[ext_resource type="Script" path="res://src/player/states/fall_state.gd" id="10_fall"]
+[ext_resource type="Script" path="res://src/player/states/wall_bite_state.gd" id="11_bite"]
+[ext_resource type="Script" path="res://src/player/states/wall_slide_state.gd" id="12_wslide"]
+[ext_resource type="Script" path="res://src/player/states/ledge_grab_state.gd" id="13_ledge"]
+[ext_resource type="Script" path="res://src/player/states/drill_thrust_state.gd" id="14_thrust"]
+[ext_resource type="Script" path="res://src/player/states/drill_dash_state.gd" id="15_dash"]
+[ext_resource type="Script" path="res://src/player/states/drill_dive_state.gd" id="16_dive"]
+[ext_resource type="Script" path="res://src/player/states/hurt_state.gd" id="17_hurt"]
+[ext_resource type="Script" path="res://src/components/health_component.gd" id="18_health"]
+[ext_resource type="Script" path="res://src/components/heat_component.gd" id="19_heat"]
+[ext_resource type="Script" path="res://src/components/input_buffer_component.gd" id="20_buffer"]
+[ext_resource type="Script" path="res://src/components/hitbox.gd" id="21_hitbox"]
+[ext_resource type="Script" path="res://src/components/hurtbox.gd" id="22_hurtbox"]
+[ext_resource type="Script" path="res://src/player/player_visuals.gd" id="23_visuals"]
+[ext_resource type="Shader" path="res://src/shaders/player_sprite.gdshader" id="24_body_shader"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player/miner_frames.tres" id="25_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player/slash_frames.tres" id="26_slash"]
+[ext_resource type="Resource" path="res://assets/sprites/player/miner_anchors.tres" id="27_anchors"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/miner_mask.png" id="28_mask"]
+[ext_resource type="Shader" path="res://src/shaders/player_glow.gdshader" id="29_glow_shader"]
+
+[sub_resource type="RectangleShape2D" id="Shape_stand"]
+size = Vector2(14, 26)
+
+[sub_resource type="RectangleShape2D" id="Shape_slide"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurt"]
+size = Vector2(12, 22)
+
+[sub_resource type="RectangleShape2D" id="Shape_pick_side"]
+size = Vector2(20, 18)
+
+[sub_resource type="RectangleShape2D" id="Shape_pick_up"]
+size = Vector2(22, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_pick_down"]
+size = Vector2(20, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_thrust"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_dash"]
+size = Vector2(22, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_dive"]
+size = Vector2(14, 12)
+
+[sub_resource type="ShaderMaterial" id="Mat_body"]
+resource_local_to_scene = true
+shader = ExtResource("24_body_shader")
+shader_parameter/mask_tex = ExtResource("28_mask")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/heat_amount = 0.0
+shader_parameter/heat_color = Color(1, 0.42, 0.12, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_glow"]
+resource_local_to_scene = true
+shader = ExtResource("29_glow_shader")
+shader_parameter/mask_tex = ExtResource("28_mask")
+shader_parameter/heat_amount = 0.0
+shader_parameter/heat_color = Color(1, 0.42, 0.12, 1)
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_light"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_light"]
+gradient = SubResource("Gradient_light")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ParticleProcessMaterial" id="PPM_sparks"]
+particle_flag_disable_z = true
+direction = Vector3(-1, -0.6, 0)
+spread = 40.0
+initial_velocity_min = 50.0
+initial_velocity_max = 120.0
+gravity = Vector3(0, 320, 0)
+scale_min = 1.0
+scale_max = 2.0
+color = Color(1, 0.78, 0.3, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="PPM_dust"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(6, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 80.0
+initial_velocity_min = 20.0
+initial_velocity_max = 55.0
+gravity = Vector3(0, 140, 0)
+scale_min = 1.0
+scale_max = 2.0
+color = Color(0.7, 0.66, 0.6, 0.85)
+
+[sub_resource type="ParticleProcessMaterial" id="PPM_steam"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 25.0
+initial_velocity_min = 15.0
+initial_velocity_max = 35.0
+gravity = Vector3(0, -20, 0)
+scale_min = 1.0
+scale_max = 3.0
+color = Color(0.82, 0.85, 0.9, 0.6)
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("state_machine", "health", "heat", "input_buffer", "hurtbox", "visuals", "stand_collision", "slide_collision", "dust_burst", "steam_vent", "ceil_outer_left", "ceil_inner_left", "ceil_inner_right", "ceil_outer_right", "wall_left_high", "wall_left_low", "wall_right_high", "wall_right_low", "ledge_upper", "ledge_lower", "ledge_down", "lip_lower", "lip_upper", "pickaxe_side_hitbox", "pickaxe_up_hitbox", "pickaxe_down_hitbox", "drill_thrust_hitbox", "drill_dash_hitbox", "drill_dive_hitbox") groups=["player"]]
+collision_layer = 4
+collision_mask = 195
+floor_snap_length = 2.0
+script = ExtResource("1_player")
+stats = ExtResource("2_stats")
+weapon_stats = ExtResource("3_weapon")
+abilities = ExtResource("4_flags")
+state_machine = NodePath("StateMachine")
+health = NodePath("HealthComponent")
+heat = NodePath("HeatComponent")
+input_buffer = NodePath("InputBufferComponent")
+hurtbox = NodePath("Hurtbox")
+visuals = NodePath("Visuals")
+stand_collision = NodePath("StandCollision")
+slide_collision = NodePath("SlideCollision")
+dust_burst = NodePath("DustBurst")
+steam_vent = NodePath("SteamVent")
+ceil_outer_left = NodePath("Rays/CeilOuterLeft")
+ceil_inner_left = NodePath("Rays/CeilInnerLeft")
+ceil_inner_right = NodePath("Rays/CeilInnerRight")
+ceil_outer_right = NodePath("Rays/CeilOuterRight")
+wall_left_high = NodePath("Rays/WallLeftHigh")
+wall_left_low = NodePath("Rays/WallLeftLow")
+wall_right_high = NodePath("Rays/WallRightHigh")
+wall_right_low = NodePath("Rays/WallRightLow")
+ledge_upper = NodePath("Rays/LedgeUpper")
+ledge_lower = NodePath("Rays/LedgeLower")
+ledge_down = NodePath("Rays/LedgeDown")
+lip_lower = NodePath("Rays/LipLower")
+lip_upper = NodePath("Rays/LipUpper")
+pickaxe_side_hitbox = NodePath("Hitboxes/PickaxeSide")
+pickaxe_up_hitbox = NodePath("Hitboxes/PickaxeUp")
+pickaxe_down_hitbox = NodePath("Hitboxes/PickaxeDown")
+drill_thrust_hitbox = NodePath("Hitboxes/DrillThrust")
+drill_dash_hitbox = NodePath("Hitboxes/DrillDash")
+drill_dive_hitbox = NodePath("Hitboxes/DrillDive")
+
+[node name="StandCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -13)
+shape = SubResource("Shape_stand")
+
+[node name="SlideCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("Shape_slide")
+disabled = true
+
+[node name="Visuals" type="Node2D" parent="." node_paths=PackedStringArray("squash_pivot", "sprite", "glow_sprite", "sparks", "headlamp", "slash_pivot", "slash_sprite")]
+script = ExtResource("23_visuals")
+squash_pivot = NodePath("Squash")
+sprite = NodePath("Squash/Sprite")
+glow_sprite = NodePath("Squash/Sprite/Glow")
+sparks = NodePath("Sparks")
+headlamp = NodePath("Headlamp")
+slash_pivot = NodePath("SlashPivot")
+slash_sprite = NodePath("SlashPivot/Slash")
+anchors = ExtResource("27_anchors")
+
+[node name="Squash" type="Node2D" parent="Visuals"]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visuals/Squash"]
+material = SubResource("Mat_body")
+sprite_frames = ExtResource("25_frames")
+animation = &"idle"
+offset = Vector2(0, -16)
+
+[node name="Glow" type="AnimatedSprite2D" parent="Visuals/Squash/Sprite"]
+material = SubResource("Mat_glow")
+sprite_frames = ExtResource("25_frames")
+animation = &"idle"
+offset = Vector2(0, -16)
+
+[node name="Sparks" type="GPUParticles2D" parent="Visuals"]
+material = SubResource("Mat_unshaded")
+position = Vector2(12, -15)
+emitting = false
+amount = 24
+lifetime = 0.3
+process_material = SubResource("PPM_sparks")
+
+[node name="SlashPivot" type="Node2D" parent="Visuals"]
+position = Vector2(0, -13)
+
+[node name="Slash" type="AnimatedSprite2D" parent="Visuals/SlashPivot"]
+visible = false
+material = SubResource("Mat_unshaded")
+sprite_frames = ExtResource("26_slash")
+animation = &"slash"
+centered = false
+offset = Vector2(-4, -20)
+
+[node name="Headlamp" type="PointLight2D" parent="Visuals"]
+position = Vector2(5, -24)
+color = Color(1, 0.9, 0.72, 1)
+energy = 1.0
+texture = SubResource("Tex_light")
+offset = Vector2(26, 6)
+texture_scale = 2.2
+
+[node name="Aura" type="PointLight2D" parent="Visuals"]
+position = Vector2(0, -14)
+color = Color(0.55, 0.7, 0.9, 1)
+energy = 0.45
+texture = SubResource("Tex_light")
+texture_scale = 1.1
+
+[node name="Rays" type="Node2D" parent="."]
+
+[node name="CeilOuterLeft" type="RayCast2D" parent="Rays"]
+position = Vector2(-6.9, -24)
+target_position = Vector2(0, -8)
+collision_mask = 193
+
+[node name="CeilInnerLeft" type="RayCast2D" parent="Rays"]
+position = Vector2(-2.9, -24)
+target_position = Vector2(0, -8)
+collision_mask = 193
+
+[node name="CeilInnerRight" type="RayCast2D" parent="Rays"]
+position = Vector2(2.9, -24)
+target_position = Vector2(0, -8)
+collision_mask = 193
+
+[node name="CeilOuterRight" type="RayCast2D" parent="Rays"]
+position = Vector2(6.9, -24)
+target_position = Vector2(0, -8)
+collision_mask = 193
+
+[node name="WallLeftHigh" type="RayCast2D" parent="Rays"]
+position = Vector2(0, -20)
+target_position = Vector2(-9, 0)
+collision_mask = 193
+
+[node name="WallLeftLow" type="RayCast2D" parent="Rays"]
+position = Vector2(0, -5)
+target_position = Vector2(-9, 0)
+collision_mask = 193
+
+[node name="WallRightHigh" type="RayCast2D" parent="Rays"]
+position = Vector2(0, -20)
+target_position = Vector2(9, 0)
+collision_mask = 193
+
+[node name="WallRightLow" type="RayCast2D" parent="Rays"]
+position = Vector2(0, -5)
+target_position = Vector2(9, 0)
+collision_mask = 193
+
+[node name="LedgeUpper" type="RayCast2D" parent="Rays"]
+position = Vector2(0, -28)
+target_position = Vector2(10, 0)
+collision_mask = 193
+
+[node name="LedgeLower" type="RayCast2D" parent="Rays"]
+position = Vector2(0, -3)
+target_position = Vector2(10, 0)
+collision_mask = 193
+
+[node name="LedgeDown" type="RayCast2D" parent="Rays"]
+position = Vector2(10, -28)
+target_position = Vector2(0, 23)
+collision_mask = 193
+
+[node name="LipLower" type="RayCast2D" parent="Rays"]
+position = Vector2(0, -1.5)
+target_position = Vector2(8, 0)
+collision_mask = 193
+
+[node name="LipUpper" type="RayCast2D" parent="Rays"]
+position = Vector2(0, -5)
+target_position = Vector2(8, 0)
+collision_mask = 193
+
+[node name="Hitboxes" type="Node2D" parent="."]
+
+[node name="PickaxeSide" type="Area2D" parent="Hitboxes"]
+position = Vector2(15, -14)
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("21_hitbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hitboxes/PickaxeSide"]
+shape = SubResource("Shape_pick_side")
+
+[node name="PickaxeUp" type="Area2D" parent="Hitboxes"]
+position = Vector2(0, -33)
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("21_hitbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hitboxes/PickaxeUp"]
+shape = SubResource("Shape_pick_up")
+
+[node name="PickaxeDown" type="Area2D" parent="Hitboxes"]
+position = Vector2(0, 6)
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("21_hitbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hitboxes/PickaxeDown"]
+shape = SubResource("Shape_pick_down")
+
+[node name="DrillThrust" type="Area2D" parent="Hitboxes"]
+position = Vector2(14, -12)
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("21_hitbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hitboxes/DrillThrust"]
+shape = SubResource("Shape_thrust")
+
+[node name="DrillDash" type="Area2D" parent="Hitboxes"]
+position = Vector2(6, -13)
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("21_hitbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hitboxes/DrillDash"]
+shape = SubResource("Shape_dash")
+
+[node name="DrillDive" type="Area2D" parent="Hitboxes"]
+position = Vector2(0, 2)
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("21_hitbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hitboxes/DrillDive"]
+shape = SubResource("Shape_dive")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("22_hurtbox")
+team = &"player"
+auto_apply_damage = false
+bounceable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -12)
+shape = SubResource("Shape_hurt")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("18_health")
+
+[node name="HeatComponent" type="Node" parent="."]
+script = ExtResource("19_heat")
+
+[node name="InputBufferComponent" type="Node" parent="."]
+script = ExtResource("20_buffer")
+
+[node name="DustBurst" type="GPUParticles2D" parent="."]
+material = SubResource("Mat_unshaded")
+emitting = false
+amount = 14
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("PPM_dust")
+
+[node name="SteamVent" type="GPUParticles2D" parent="."]
+material = SubResource("Mat_unshaded")
+position = Vector2(-6, -20)
+emitting = false
+amount = 16
+lifetime = 0.8
+process_material = SubResource("PPM_steam")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("5_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("6_idle")
+allows_pickaxe = true
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("7_run")
+allows_pickaxe = true
+
+[node name="Slide" type="Node" parent="StateMachine"]
+script = ExtResource("8_slide")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("9_jump")
+allows_pickaxe = true
+
+[node name="Fall" type="Node" parent="StateMachine"]
+script = ExtResource("10_fall")
+allows_pickaxe = true
+
+[node name="WallBite" type="Node" parent="StateMachine"]
+script = ExtResource("11_bite")
+
+[node name="WallSlide" type="Node" parent="StateMachine"]
+script = ExtResource("12_wslide")
+allows_pickaxe = true
+
+[node name="LedgeGrab" type="Node" parent="StateMachine"]
+script = ExtResource("13_ledge")
+
+[node name="DrillThrust" type="Node" parent="StateMachine"]
+script = ExtResource("14_thrust")
+
+[node name="DrillDash" type="Node" parent="StateMachine"]
+script = ExtResource("15_dash")
+
+[node name="DrillDive" type="Node" parent="StateMachine"]
+script = ExtResource("16_dive")
+ignores_one_way = true
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("17_hurt")
